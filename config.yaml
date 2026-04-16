@@ -1,0 +1,166 @@
+# 迎检材料矛盾检测器配置文件
+# 配置文件编码: UTF-8
+
+# 优先级排序配置
+priority:
+  # 矛盾类型权重（影响优先级分数）
+  type_weights:
+    # 规则型矛盾类型
+    numeric: 2.0        # 数值矛盾：影响结算和考核
+    time: 1.5           # 时间矛盾：影响时效性判断
+    status: 2.5         # 状态矛盾：最严重，整改状态与事实不符
+    summary: 1.2        # 汇总矛盾：影响数据准确性
+    # LLM 语义矛盾类型
+    semantic: 1.8       # 语义矛盾：描述不一致
+    inference: 1.6      # 推理矛盾：逻辑推断冲突
+    context: 1.4        # 上下文矛盾：场景/条件不匹配
+    implication: 1.7    # 隐含矛盾：从信息中隐含的冲突
+    factual: 2.2        # 事实矛盾：与已知事实不符
+    temporal: 1.5       # 时序矛盾：时间顺序冲突
+
+  # 严重程度基础分（1-5分）
+  severity_base:
+    1: 10    # 轻微：建议核实
+    2: 25    # 小问题：需确认
+    3: 40    # 中等问题：需整改
+    4: 60    # 较大问题：重点整改
+    5: 80    # 严重问题：立即整改
+
+  # 文档数量权重（涉及文档越多，优先级越高）
+  doc_count_weights:
+    1: 1.0
+    2: 1.3
+    3: 1.6
+    4: 2.0
+    5: 2.5
+
+  # 来源可信度权重
+  source_weights:
+    rule: 1.0    # 规则确定
+    llm: 0.8     # LLM 推断
+    both: 1.2    # 双重确认
+
+# 矛盾检测配置
+contradiction_detection:
+  # 规则型矛盾检测
+  rule:
+    numeric_tolerance: 0.01           # 数值矛盾容差（百分比）
+    time_tolerance_hours: 24           # 时间矛盾容差（小时）
+    require_multi_doc: true           # 是否要求多文档验证
+
+  # LLM 矛盾检测
+  llm:
+    enabled: true
+    provider: anthropic                # anthropic 或 openai
+    model: claude-3-sonnet-20240229
+    temperature: 0.3
+    max_tokens: 2048
+    mock_mode: true                    # 设为 true 使用模拟数据
+
+# OCR 配置
+ocr:
+  language: chs                       # 简体中文
+  use_angle_cls: true                 # 启用方向分类
+  use_text_detection: true           # 启用文本检测
+  table_structure: true               # 启用表格结构还原
+  batch_mode: false                   # 批处理模式
+
+# 实体提取配置
+entity_extraction:
+  # 科室名识别
+  department:
+    use_dict: true
+    use_regex: true
+    fuzzy_match: true
+
+  # 时间表达式识别
+  time:
+    use_dateutil: true
+    use_regex: true
+
+  # 数值指标识别
+  numeric:
+    use_regex: true
+    patterns:
+      - "\\d+\\.\\d+%"
+      - "\\d+\\.\\d+万元"
+      - "\\d+\\.\\d+床"
+
+# 报告配置
+report:
+  # Markdown 报告
+  markdown:
+    include_summary: true
+    include_details: true
+    include_suggestions: true
+
+  # HTML 报告
+  html:
+    theme: light
+    include_charts: true
+    chart_library: chart.js
+
+  # JSON 报告
+  json:
+    pretty_print: true
+    include_metadata: true
+
+# 日志配置
+logging:
+  level: INFO
+  console: true
+  file: true
+  file_path: data/logs/
+  max_bytes: 10485760     # 10MB
+  backup_count: 5
+
+# 可信度评分配置
+credibility:
+  # 矛盾扣分权重
+  contradiction_penalty:
+    severity_1: 2
+    severity_2: 5
+    severity_3: 10
+    severity_4: 20
+    severity_5: 40
+
+  # 缺填字段扣分
+  missing_field_penalty: 5
+
+  # 可信度等级阈值
+  thresholds:
+    excellent: 90
+    good: 75
+    suspicious: 60
+    dangerous: 0
+
+# 材料完整性检查配置
+integrity_check:
+  # 必含文档清单（支持文件名字段模糊匹配和类型匹配）
+  required_documents:
+    # 科室自查材料
+    - name: "自查报告"
+      patterns: ["自查", "报告", "_self_check"]
+      required: true
+      category: "self_check"
+    # 整改材料
+    - name: "整改台账"
+      patterns: ["整改", "台账", "_rectification"]
+      required: true
+      category: "rectification"
+    # 会议材料
+    - name: "会议纪要"
+      patterns: ["纪要", "会议", "_minutes"]
+      required: false
+      category: "meeting"
+    # 质控材料
+    - name: "质控记录"
+      patterns: ["质控", "质评", "_qc"]
+      required: false
+      category: "quality_control"
+
+  # 缺失文档扣分权重（每缺失一项扣多少分）
+  missing_document_penalty: 10
+
+  # 缺失文档是否影响可信度等级
+  apply_to_credibility: true

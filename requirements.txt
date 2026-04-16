@@ -1,0 +1,37 @@
+# OCR & 图像处理
+paddleocr>=2.7
+paddlepaddle>=3.0          # CPU版，如需GPU请安装 paddlepaddle-gpu
+Pillow>=10.0                # 图像处理
+opencv-python>=4.8         # 图像处理（方向校正、倾斜检测）
+rapidocr_onnxruntime>=1.2  # 轻量OCR备选（PaddleOCR不可用时）
+
+# 文档读取
+python-docx>=1.0           # Word .docx 读取
+pywin32>=306              # Windows .doc 读取（仅 Windows，pip install pywin32）
+antiword>=0.999           # Linux/Mac .doc 读取（apt install antiword 或 brew install antiword）
+openpyxl>=3.1              # Excel .xlsx 读取
+PyPDF2>=3.0                # PDF 文本提取
+
+# 时间/日期解析
+python-dateutil>=2.8       # 时间表达式解析
+
+# YAML 配置
+PyYAML>=6.0
+
+# LLM 接口（至少安装一个）
+# anthropic>=0.18           # Anthropic Claude API（注释表示可选）
+# openai>=1.12              # OpenAI API（注释表示可选）
+
+# HTTP 请求（LLM API 调用）
+requests>=2.31
+
+# 日志与输出
+colorama>=0.4              # 彩色终端输出（Windows 兼容）
+rich>=13.0                 # 富文本输出
+tqdm>=4.66                 # 进度条
+
+# 数据验证
+pydantic>=2.0
+
+# 类型提示
+typing-extensions>=4.8

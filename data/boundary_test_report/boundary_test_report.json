@@ -1,0 +1,132 @@
+{
+  "test_suite": "边界测试",
+  "total_tests": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "test_name": "large_pdf",
+      "passed": true,
+      "error": null,
+      "details": {
+        "page_count": 60,
+        "text_blocks_count": 720,
+        "needs_ocr": false
+      }
+    },
+    {
+      "test_name": "low_quality_jpg",
+      "passed": true,
+      "error": null,
+      "details": {
+        "text_blocks_count": 6,
+        "tables_count": 0,
+        "ocr_applied": true,
+        "image_size": [
+          792,
+          576
+        ]
+      }
+    },
+    {
+      "test_name": "txt_utf8",
+      "passed": true,
+      "error": null,
+      "details": {
+        "encoding": "utf-8",
+        "total_lines": 12,
+        "text_blocks_count": 10
+      }
+    },
+    {
+      "test_name": "txt_gbk",
+      "passed": true,
+      "error": null,
+      "details": {
+        "encoding": "gbk",
+        "total_lines": 12,
+        "text_blocks_count": 10
+      }
+    },
+    {
+      "test_name": "txt_gb2312",
+      "passed": true,
+      "error": null,
+      "details": {
+        "encoding": "gbk",
+        "total_lines": 12,
+        "text_blocks_count": 10
+      }
+    },
+    {
+      "test_name": "txt_utf8_bom",
+      "passed": true,
+      "error": null,
+      "details": {
+        "encoding": "utf-8-sig",
+        "total_lines": 12,
+        "text_blocks_count": 10
+      }
+    },
+    {
+      "test_name": "txt_utf16",
+      "passed": true,
+      "error": null,
+      "details": {
+        "encoding": "utf-16",
+        "total_lines": 12,
+        "text_blocks_count": 10
+      }
+    },
+    {
+      "test_name": "corrupted_pdf",
+      "passed": true,
+      "error": null,
+      "details": {
+        "handled": true,
+        "exception_type": "RuntimeError",
+        "exception_message": "PDF 文档读取失败: EOF marker not found"
+      }
+    },
+    {
+      "test_name": "corrupted_image",
+      "passed": true,
+      "error": null,
+      "details": {
+        "handled": true,
+        "exception_type": "ValueError",
+        "exception_message": "无法读取图像文件: C:\\Users\\i5\\Desktop\\Auto\\XUNHUAN-MED-CC-AUTORESEARCH\\projects\\round_015_20260416_065443\\inspection-doc-contradiction-detector-v2\\data\\boundary_test\\corrupted_image.png"
+      }
+    },
+    {
+      "test_name": "document_loader_integration",
+      "passed": true,
+      "error": null,
+      "details": {
+        "loaded": false,
+        "error_handled": true,
+        "error_message": "文档提取失败: PDF 文档读取失败: EOF marker not found"
+      }
+    },
+    {
+      "test_name": "document_loader_integration",
+      "passed": true,
+      "error": null,
+      "details": {
+        "loaded": false,
+        "error_handled": true,
+        "error_message": "文档提取失败: 无法读取图像文件: C:\\Users\\i5\\Desktop\\Auto\\XUNHUAN-MED-CC-AUTORESEARCH\\projects\\round_015_20260416_065443\\inspection-doc-contradiction-detector-v2\\data\\boundary_test\\corrupted_image.png"
+      }
+    },
+    {
+      "test_name": "document_loader_integration",
+      "passed": true,
+      "error": null,
+      "details": {
+        "loaded": true,
+        "doc_type": "pdf",
+        "text_blocks_count": 720
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "metadata": {
+    "report_title": "迎检材料矛盾检测报告",
+    "generated_at": "2026-04-16 08:38:29",
+    "analysis_version": "v2.0",
+    "total_documents": 3,
+    "input_documents": [
+      "data\\dept_a\\内科扫描页.jpg",
+      "data\\dept_a\\内科整改台账.xlsx",
+      "data\\dept_a\\内科自查报告.docx"
+    ]
+  },
+  "summary": {
+    "total_contradictions": 1,
+    "high_severity_count": 1,
+    "medium_severity_count": 0,
+    "low_severity_count": 0,
+    "source_distribution": {
+      "rule": 1
+    },
+    "type_distribution": {
+      "status": 1
+    },
+    "overall_credibility_score": 94.9,
+    "overall_credibility_level": "优秀",
+    "total_documents_analyzed": 3,
+    "documents_analyzed": 3
+  },
+  "contradictions": {
+    "count": 1,
+    "items": [
+      {
+        "rank": 1,
+        "priority_score": 320.0,
+        "score_breakdown": {
+          "base_score": 80,
+          "severity_level": 5,
+          "type": "status",
+          "type_weight": 2.5,
+          "doc_count": 3,
+          "doc_weight": 1.6,
+          "source": "rule",
+          "source_weight": 1.0,
+          "formula": "80 × 2.5 × 1.6 × 1.0"
+        },
+        "contradiction": {
+          "type": "status",
+          "severity": 5,
+          "entity_ids": [
+            "STS_0049"
+          ],
+          "involved_docs": [
+            "data\\dept_a\\内科扫描页.jpg",
+            "data\\dept_a\\内科整改台账.xlsx",
+            "data\\dept_a\\内科自查报告.docx"
+          ],
+          "description": "状态矛盾：实体「已完成」在不同文档中状态不一致。data\\dept_a\\内科扫描页.jpg: 合格 data\\dept_a\\内科整改台账.xlsx: 已完成 data\\dept_a\\内科自查报告.docx: 已完成",
+          "source": "rule",
+          "rule_severity": 5,
+          "llm_confidence": null
+        }
+      }
+    ],
+    "by_type": {
+      "status": 1
+    },
+    "by_source": {
+      "rule": 1
+    },
+    "by_severity": {
+      "5": 1,
+      "4": 0,
+      "3": 0,
+      "2": 0,
+      "1": 0
+    }
+  },
+  "credibility": {
+    "overall_score": 94.9,
+    "overall_level": "优秀",
+    "document_scores": [
+      {
+        "doc_path": "data\\dept_a\\内科扫描页.jpg",
+        "doc_name": "data\\dept_a\\内科扫描页.jpg",
+        "credibility_score": 94.9,
+        "level": "优秀",
+        "contradiction_count": 1,
+        "severity_sum": 5,
+        "missing_field_rate": 0.0,
+        "deduction_details": {
+          "contradiction_deduction": 5.1,
+          "missing_field_deduction": 0.0
+        }
+      },
+      {
+        "doc_path": "data\\dept_a\\内科整改台账.xlsx",
+        "doc_name": "data\\dept_a\\内科整改台账.xlsx",
+        "credibility_score": 94.9,
+        "level": "优秀",
+        "contradiction_count": 1,
+        "severity_sum": 5,
+        "missing_field_rate": 0.0,
+        "deduction_details": {
+          "contradiction_deduction": 5.1,
+          "missing_field_deduction": 0.0
+        }
+      },
+      {
+        "doc_path": "data\\dept_a\\内科自查报告.docx",
+        "doc_name": "data\\dept_a\\内科自查报告.docx",
+        "credibility_score": 94.9,
+        "level": "优秀",
+        "contradiction_count": 1,
+        "severity_sum": 5,
+        "missing_field_rate": 0.0,
+        "deduction_details": {
+          "contradiction_deduction": 5.1,
+          "missing_field_deduction": 0.0
+        }
+      }
+    ],
+    "total_contradictions": 1,
+    "avg_contradiction_per_doc": 0.33,
+    "severity_distribution": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1
+    }
+  },
+  "recommendations": {
+    "priority_items": [
+      {
+        "rank": 1,
+        "severity": 5,
+        "type": "status",
+        "description": "状态矛盾：实体「已完成」在不同文档中状态不一致。data\\dept_a\\内科扫描页.jpg: 合格 data\\dept_a\\内科整改台账.xlsx: 已完成 data\\dept_a\\内科自查报告.docx: 已完成",
+        "involved_docs": [
+          "data\\dept_a\\内科扫描页.jpg",
+          "data\\dept_a\\内科整改台账.xlsx",
+          "data\\dept_a\\内科自查报告.docx"
+        ],
+        "suggestion": "请核实「status」类型矛盾，涉及文档：data\\dept_a\\内科扫描页.jpg, data\\dept_a\\内科整改台账.xlsx, data\\dept_a\\内科自查报告.docx"
+      }
+    ],
+    "general_suggestions": [
+      {
+        "type": "warning",
+        "message": "存在 1 条较严重矛盾（4-5级），需重点整改"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "path": "data\\dept_a\\内科扫描页.jpg",
+      "name": "data\\dept_a\\内科扫描页.jpg",
+      "type": "image_scan"
+    },
+    {
+      "path": "data\\dept_a\\内科整改台账.xlsx",
+      "name": "data\\dept_a\\内科整改台账.xlsx",
+      "type": "rectification_record"
+    },
+    {
+      "path": "data\\dept_a\\内科自查报告.docx",
+      "name": "data\\dept_a\\内科自查报告.docx",
+      "type": "self_check_report"
+    }
+  ],
+  "technical": {
+    "scoring_method": "inspection_doc_contradiction_detector_v2",
+    "priority_metadata": {
+      "total_input": 1,
+      "total_output": 1,
+      "scoring_method": "priority_scorer_v1",
+      "score_stats": {
+        "max": 320.0,
+        "min": 320.0,
+        "avg": 320.0
+      },
+      "type_distribution": {
+        "status": 1
+      },
+      "source_distribution": {
+        "rule": 1
+      }
+    },
+    "credibility_metadata": {
+      "scoring_method": "credibility_scorer_v1",
+      "base_score": 100,
+      "contradiction_weight": 0.7,
+      "missing_field_weight": 0.3,
+      "severity_penalty": {
+        "1": 5,
+        "2": 10,
+        "3": 20,
+        "4": 35,
+        "5": 50
+      },
+      "total_documents": 3,
+      "documents_with_contradictions": 3,
+      "severity_distribution": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 1
+      }
+    }
+  }
+}

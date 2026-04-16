@@ -1,0 +1,182 @@
+{
+  "description": "模拟数据集的真实矛盾标注",
+  "generation_date": "2026-04-16T09:43:31.691840",
+  "departments": {
+    "dept_a": {
+      "dept_name": "内科",
+      "description": "内科自查材料，含数值矛盾、时间矛盾、状态矛盾",
+      "contradictions": [
+        {
+          "id": "dept_a-contr-1",
+          "type": "numerical",
+          "severity": 4,
+          "description": "住院死亡率数值不一致",
+          "entities": {
+            "indicator_name": "住院死亡率",
+            "docx_value": "5.2%",
+            "xlsx_calculated": "6.0%",
+            "docx_source": "自查报告.docx 第二节 质量指标汇总",
+            "xlsx_source": "整改台账.xlsx - 质量控制 sheet - 第3行",
+            "calculation": "整改台账中死亡人数12人 / 住院人数200人 = 6.0%"
+          },
+          "files_involved": [
+            "内科自查报告.docx",
+            "内科整改台账.xlsx",
+            "内科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_a-contr-2",
+          "type": "time",
+          "severity": 5,
+          "description": "整改完成时间早于问题发现时间",
+          "entities": {
+            "problem_date_docx": "2024-01-15",
+            "completion_date_xlsx": "2024-01-10",
+            "docx_source": "自查报告.docx 第三节 问题描述段落",
+            "xlsx_source": "整改台账.xlsx - 整改措施 sheet - 完成日期列"
+          },
+          "files_involved": [
+            "内科自查报告.docx",
+            "内科整改台账.xlsx",
+            "内科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_a-contr-3",
+          "type": "status",
+          "severity": 3,
+          "description": "整改状态与完成时间矛盾",
+          "entities": {
+            "status_docx": "已完成",
+            "completion_date_xlsx": "待完成",
+            "docx_source": "自查报告.docx 第三节 持续改进措施状态",
+            "xlsx_source": "整改台账.xlsx - 整改措施 sheet - 状态列"
+          },
+          "files_involved": [
+            "内科自查报告.docx",
+            "内科整改台账.xlsx",
+            "内科扫描页.jpg"
+          ]
+        }
+      ]
+    },
+    "dept_b": {
+      "dept_name": "外科",
+      "description": "外科自查材料，含数值矛盾、汇总矛盾、状态矛盾",
+      "contradictions": [
+        {
+          "id": "dept_b-contr-1",
+          "type": "numerical",
+          "severity": 3,
+          "description": "手术数量不一致",
+          "entities": {
+            "indicator_name": "月手术量",
+            "docx_value": "420台",
+            "xlsx_value": "450台",
+            "docx_source": "自查报告.docx 第二节 手术数据汇总",
+            "xlsx_source": "整改台账.xlsx - 手术管理 sheet - 合计行"
+          },
+          "files_involved": [
+            "外科自查报告.docx",
+            "外科整改台账.xlsx",
+            "外科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_b-contr-2",
+          "type": "numerical",
+          "severity": 4,
+          "description": "平均住院天数不一致",
+          "entities": {
+            "indicator_name": "平均住院天数",
+            "docx_value": "8.5天",
+            "xlsx_value": "8.2天",
+            "docx_source": "自查报告.docx 第二节 效率指标",
+            "xlsx_source": "整改台账.xlsx - 效率分析 sheet - 平均住院天数行"
+          },
+          "files_involved": [
+            "外科自查报告.docx",
+            "外科整改台账.xlsx",
+            "外科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_b-contr-3",
+          "type": "status",
+          "severity": 3,
+          "description": "整改措施状态为已落实但未见具体完成日期",
+          "entities": {
+            "status_docx": "已落实",
+            "completion_date_xlsx": "",
+            "docx_source": "自查报告.docx 第三节 整改措施",
+            "xlsx_source": "整改台账.xlsx - 整改措施 sheet - 完成日期列"
+          },
+          "files_involved": [
+            "外科自查报告.docx",
+            "外科整改台账.xlsx",
+            "外科扫描页.jpg"
+          ]
+        }
+      ]
+    },
+    "dept_c": {
+      "dept_name": "儿科",
+      "description": "儿科自查材料，含数值矛盾、时间矛盾",
+      "contradictions": [
+        {
+          "id": "dept_c-contr-1",
+          "type": "numerical",
+          "severity": 4,
+          "description": "院内感染发生率不一致",
+          "entities": {
+            "indicator_name": "院内感染发生率",
+            "docx_value": "2.1%",
+            "xlsx_value": "1.8%",
+            "docx_source": "自查报告.docx 第二节 院感控制指标",
+            "xlsx_source": "整改台账.xlsx - 院感管理 sheet - 感染发生率行"
+          },
+          "files_involved": [
+            "儿科自查报告.docx",
+            "儿科整改台账.xlsx",
+            "儿科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_c-contr-2",
+          "type": "time",
+          "severity": 4,
+          "description": "完成时间超过计划期限",
+          "entities": {
+            "planned_date_docx": "2024-02-28",
+            "completion_date_xlsx": "2024-03-15",
+            "docx_source": "自查报告.docx 第三节 整改计划",
+            "xlsx_source": "整改台账.xlsx - 整改进度 sheet - 实际完成日期"
+          },
+          "files_involved": [
+            "儿科自查报告.docx",
+            "儿科整改台账.xlsx",
+            "儿科扫描页.jpg"
+          ]
+        },
+        {
+          "id": "dept_c-contr-3",
+          "type": "status",
+          "severity": 2,
+          "description": "整改状态描述不一致",
+          "entities": {
+            "status_docx": "部分完成",
+            "status_xlsx": "全部完成",
+            "docx_source": "自查报告.docx 第三节 整改进度",
+            "xlsx_source": "整改台账.xlsx - 整改进度 sheet - 状态列"
+          },
+          "files_involved": [
+            "儿科自查报告.docx",
+            "儿科整改台账.xlsx",
+            "儿科扫描页.jpg"
+          ]
+        }
+      ]
+    }
+  }
+}

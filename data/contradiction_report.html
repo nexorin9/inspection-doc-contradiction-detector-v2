@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>迎检材料矛盾检测报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* CSS 变量 */
+        :root {
+            --primary-color: #3B82F6;
+            --success-color: #10B981;
+            --warning-color: #F59E0B;
+            --danger-color: #EF4444;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+        }
+
+        /* 重置样式 */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            background-color: var(--gray-50);
+        }
+
+        /* 主容器 */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部 */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), #1D4ED8);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 统计卡片 */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .card-label {
+            font-size: 13px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+
+        .card-total .card-value { color: var(--primary-color); }
+        .card-high .card-value { color: var(--danger-color); }
+        .card-medium .card-value { color: var(--warning-color); }
+        .card-low .card-value { color: var(--success-color); }
+        .card-credibility .card-value { color: var(--primary-color); }
+
+        /* 来源分布 */
+        .source-distribution {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .source-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            background-color: var(--gray-100);
+            border: 1px solid var(--gray-200);
+        }
+
+        .source-rule { background-color: #DBEAFE; border-color: #93C5FD; color: #1E40AF; }
+        .source-llm { background-color: #F3E8FF; border-color: #C4B5FD; color: #6B21A8; }
+        .source-both { background-color: #DCFCE7; border-color: #86EFAC; color: #166534; }
+
+        /* 图表区域 */
+        .charts-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .charts-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .charts-section h3 {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+        }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .chart-wrapper {
+            background: var(--gray-50);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        /* 可信度仪表盘 */
+        .credibility-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .credibility-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .credibility-section h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin: 20px 0 12px 0;
+        }
+
+        .credibility-dashboard {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .gauge-wrapper {
+            position: relative;
+            width: 200px;
+            text-align: center;
+        }
+
+        .gauge-svg {
+            width: 100%;
+        }
+
+        .gauge-value {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .gauge-label {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+
+        .credibility-details {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .detail-label {
+            color: var(--gray-500);
+        }
+
+        .detail-value {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .severity-distribution {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .severity-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            border: 1px solid;
+        }
+
+        .severity-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* 文档评分 */
+        .doc-scores {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .doc-score-item {
+            display: grid;
+            grid-template-columns: 1fr 200px 60px;
+            gap: 12px;
+            align-items: center;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 8px;
+        }
+
+        .doc-name {
+            font-weight: 500;
+            color: var(--gray-700);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .doc-score-bar {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .doc-score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .doc-score-value {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .doc-meta {
+            grid-column: 1 / -1;
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        /* 矛盾表格 */
+        .contradiction-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .contradiction-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .count-badge {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-500);
+            background: var(--gray-100);
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .contradiction-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .contradiction-table th {
+            background: var(--gray-50);
+            color: var(--gray-600);
+            font-weight: 500;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid var(--gray-200);
+            white-space: nowrap;
+        }
+
+        .contradiction-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-100);
+            vertical-align: middle;
+        }
+
+        .contradiction-table tbody tr:hover {
+            background: var(--gray-50);
+        }
+
+        .col-rank {
+            width: 60px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .col-priority {
+            width: 120px;
+        }
+
+        .priority-value {
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 4px;
+        }
+
+        .score-bar-bg {
+            height: 4px;
+            background: var(--gray-200);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .col-severity { width: 100px; }
+        .col-type { width: 100px; }
+        .col-docs { width: 150px; }
+        .col-source { width: 90px; }
+        .col-desc { min-width: 200px; }
+
+        .doc-tag {
+            display: inline-block;
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 2px;
+            white-space: nowrap;
+        }
+
+        .more-docs {
+            color: var(--gray-400);
+            font-size: 12px;
+        }
+
+        /* 无矛盾提示 */
+        .no-contradiction {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-500);
+        }
+
+        .check-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: #DCFCE7;
+            color: #166534;
+            border-radius: 50%;
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+
+        .no-contradiction p {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+
+        /* 整改建议 */
+        .recommendations-section {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .recommendations-section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 20px;
+        }
+
+        .recommendations-section h3 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin: 16px 0 12px 0;
+        }
+
+        .recommendation-list {
+            padding-left: 24px;
+        }
+
+        .recommendation-list li {
+            margin-bottom: 16px;
+            padding: 16px;
+            background: var(--gray-50);
+            border-radius: 8px;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .recommendation-list strong {
+            color: var(--gray-800);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .recommendation-meta {
+            list-style: none;
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+
+        .recommendation-meta li {
+            margin-bottom: 4px;
+            padding: 0;
+            background: none;
+            border: none;
+            border-radius: 0;
+        }
+
+        .warning-box, .success-box {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .warning-box {
+            background: #FEF3C7;
+            border: 1px solid #FCD34D;
+        }
+
+        .warning-icon, .success-icon {
+            font-size: 24px;
+        }
+
+        .warning-box strong, .success-box strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .warning-Dangerous { background: #FEE2E2; border-color: #FECACA; }
+        .warning-Suspicious { background: #FEF3C7; border-color: #FCD34D; }
+        .success-box {
+            background: #DCFCE7;
+            border: 1px solid #86EFAC;
+        }
+
+        /* 打印样式 */
+        @media print {
+            body {
+                background: white;
+            }
+            .card, .charts-section, .credibility-section,
+            .contradiction-section, .recommendations-section {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+            .header {
+                background: var(--primary-color) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 22px;
+            }
+            .header-meta {
+                flex-direction: column;
+                gap: 4px;
+            }
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+            .credibility-dashboard {
+                flex-direction: column;
+            }
+            .doc-score-item {
+                grid-template-columns: 1fr;
+            }
+            .contradiction-table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <h1>迎检材料矛盾检测报告</h1>
+            <div class="header-meta">
+                <span>生成时间: 2026-04-16 08:38:29</span>
+                <span>分析文档数: 0 份</span>
+            </div>
+        </header>
+        
+        
+        <section class="summary-cards">
+            <div class="card card-total">
+                <div class="card-value">1</div>
+                <div class="card-label">矛盾总数</div>
+            </div>
+            <div class="card card-high">
+                <div class="card-value">1</div>
+                <div class="card-label">严重问题 (4-5级)</div>
+            </div>
+            <div class="card card-medium">
+                <div class="card-value">0</div>
+                <div class="card-label">中等问题 (2-3级)</div>
+            </div>
+            <div class="card card-low">
+                <div class="card-value">0</div>
+                <div class="card-label">轻微问题 (1级)</div>
+            </div>
+            <div class="card card-credibility">
+                <div class="card-value">94.9</div>
+                <div class="card-label">可信度评分 (优秀)</div>
+            </div>
+        </section>
+        <div class="source-distribution"><span class="source-tag source-rule">规则检测: 1</span></div>
+        
+        
+        <section class="charts-section">
+            <h2>矛盾分析图表</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3>矛盾优先级分布</h3>
+                    <canvas id="priorityChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>矛盾类型分布</h3>
+                    <canvas id="typeChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>严重程度分布</h3>
+                    <canvas id="severityChart"></canvas>
+                </div>
+            </div>
+        </section>
+        <script>
+            // 图表数据
+            const chartData = {"priorityLabels": ["#1"], "priorityScores": [320.0], "priorityColors": ["#EF4444"], "typeLabels": ["status"], "typeData": [1], "typeColors": ["#3B82F6"], "severityLabels": ["轻微", "小问题", "中等问题", "较大问题", "严重问题"], "severityData": [0, 0, 0, 0, 1], "severityColors": ["#3B82F6", "#10B981", "#F59E0B", "#F97316", "#EF4444"]};
+
+            // Chart.js 全局配置
+            Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            Chart.defaults.color = '#6B7280';
+
+            // 优先级柱状图
+            const priorityCtx = document.getElementById('priorityChart').getContext('2d');
+            new Chart(priorityCtx, {
+                type: 'bar',
+                data: {
+                    labels: chartData.priorityLabels,
+                    datasets: [{
+                        label: '优先级分数',
+                        data: chartData.priorityScores,
+                        backgroundColor: chartData.priorityColors,
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: '优先级分数' }
+                        },
+                        x: {
+                            title: { display: true, text: '矛盾排名' }
+                        }
+                    }
+                }
+            });
+
+            // 类型分布饼图
+            const typeCtx = document.getElementById('typeChart').getContext('2d');
+            new Chart(typeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: chartData.typeLabels,
+                    datasets: [{
+                        data: chartData.typeData,
+                        backgroundColor: chartData.typeColors,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                    }
+                }
+            });
+
+            // 严重程度柱状图
+            const severityCtx = document.getElementById('severityChart').getContext('2d');
+            new Chart(severityCtx, {
+                type: 'bar',
+                data: {
+                    labels: chartData.severityLabels,
+                    datasets: [{
+                        label: '矛盾数量',
+                        data: chartData.severityData,
+                        backgroundColor: chartData.severityColors,
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 },
+                            title: { display: true, text: '矛盾数量' }
+                        },
+                        x: {
+                            title: { display: true, text: '严重程度' }
+                        }
+                    }
+                }
+            });
+        </script>
+        
+        
+        <section class="credibility-section">
+            <h2>材料可信度评分</h2>
+            <div class="credibility-dashboard">
+                <div class="gauge-wrapper">
+                    <svg class="gauge-svg" viewBox="0 0 200 120">
+                        <!-- 背景弧 -->
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E5E7EB" stroke-width="16" stroke-linecap="round"/>
+                        <!-- 前景弧 -->
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#10B981" stroke-width="16" stroke-linecap="round"
+                            stroke-dasharray="238.19899999999998 251" stroke-dashoffset="0"/>
+                        <!-- 刻度 -->
+                        <text x="25" y="115" font-size="10" fill="#9CA3AF">0</text>
+                        <text x="170" y="115" font-size="10" fill="#9CA3AF">100</text>
+                    </svg>
+                    <div class="gauge-value" style="color: #10B981">94.9</div>
+                    <div class="gauge-label">优秀</div>
+                </div>
+                <div class="credibility-details">
+                    <div class="detail-item">
+                        <span class="detail-label">矛盾总数</span>
+                        <span class="detail-value">1</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">涉及文档</span>
+                        <span class="detail-value">3</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">平均矛盾/文档</span>
+                        <span class="detail-value">0.33</span>
+                    </div>
+                    <div class="severity-distribution">
+                    <div class="severity-badge" style="background-color: #EF444420; border-color: #EF4444">
+                        <span class="severity-dot" style="background-color: #EF4444"></span>
+                        <span class="severity-label">严重问题</span>
+                        <span class="severity-count">1</span>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            <h3>各文档可信度评分</h3>
+            <div class="doc-scores">
+                <div class="doc-score-item">
+                    <div class="doc-name" title="data\dept_a\内科扫描页.jpg">data\dept_a\内科扫描页.jpg</div>
+                    <div class="doc-score-bar">
+                        <div class="doc-score-fill" style="width: 94.9%; background-color: #10B981"></div>
+                    </div>
+                    <div class="doc-score-value" style="color: #10B981">94.9</div>
+                    <div class="doc-meta">矛盾1条 | 严重度累计5</div>
+                </div>
+                
+                <div class="doc-score-item">
+                    <div class="doc-name" title="data\dept_a\内科整改台账.xlsx">data\dept_a\内科整改台账.xlsx</div>
+                    <div class="doc-score-bar">
+                        <div class="doc-score-fill" style="width: 94.9%; background-color: #10B981"></div>
+                    </div>
+                    <div class="doc-score-value" style="color: #10B981">94.9</div>
+                    <div class="doc-meta">矛盾1条 | 严重度累计5</div>
+                </div>
+                
+                <div class="doc-score-item">
+                    <div class="doc-name" title="data\dept_a\内科自查报告.docx">data\dept_a\内科自查报告.docx</div>
+                    <div class="doc-score-bar">
+                        <div class="doc-score-fill" style="width: 94.9%; background-color: #10B981"></div>
+                    </div>
+                    <div class="doc-score-value" style="color: #10B981">94.9</div>
+                    <div class="doc-meta">矛盾1条 | 严重度累计5</div>
+                </div>
+                </div>
+        </section>
+        
+        
+        <section class="contradiction-section">
+            <h2>矛盾详情清单 <span class="count-badge">共 1 条</span></h2>
+            <div class="table-wrapper">
+                <table class="contradiction-table">
+                    <thead>
+                        <tr>
+                            <th class="col-rank">优先级</th>
+                            <th class="col-priority">综合分数</th>
+                            <th class="col-severity">严重程度</th>
+                            <th class="col-type">类型</th>
+                            <th class="col-docs">涉及文档</th>
+                            <th class="col-desc">矛盾描述</th>
+                            <th class="col-source">来源</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+            <tr class="severity-5">
+                <td class="col-rank">#1</td>
+                <td class="col-priority">
+                    <div class="priority-value">320.0</div>
+                    <div class="score-bar-bg"><div class="score-bar-fill" style="width: 100%; background-color: #EF4444"></div></div>
+                </td>
+                <td class="col-severity">
+                    <span class="severity-badge" style="background-color: #EF444420; border-color: #EF4444; color: #EF4444">
+                        严重问题
+                    </span>
+                </td>
+                <td class="col-type">status</td>
+                <td class="col-docs"><span class="doc-tag">data\dept_a\内科扫描页.jpg</span><span class="doc-tag">data\dept_a\内科整改台账.xlsx</span><span class="more-docs">+1</span></td>
+                <td class="col-desc" title="状态矛盾：实体「已完成」在不同文档中状态不一致。data\dept_a\内科扫描页.jpg: 合格 data\dept_a\内科整改台账.xlsx: 已完成 data\dept_a\内科自查报告.docx: 已完成">状态矛盾：实体「已完成」在不同文档中状态不一致。data\dept_a\内科扫描页.jpg: 合格 data\dept_...</td>
+                <td class="col-source"><span class="source-tag source-rule">规则检测</span></td>
+            </tr>
+            
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        
+        <section class="recommendations-section">
+            <h2>整改建议</h2>
+            <h3>重点整改事项（4-5级严重）</h3><ol class='recommendation-list'>
+                    <li>
+                        <strong>状态矛盾：实体「已完成」在不同文档中状态不一致。data\dept_a\内科扫描页.jpg: 合格 data\dept_a\内科整改台账.xlsx: 已完成 d...</strong>
+                        <ul class="recommendation-meta">
+                            <li>类型: status</li>
+                            <li>涉及文档: data\dept_a\内科扫描页.jpg, data\dept_a\内科整改台账.xlsx</li>
+                            <li>建议: 请核实相关文档内容，确保信息一致</li>
+                        </ul>
+                    </li>
+                    </ol>
+        </section>
+        
+    </div>
+</body>
+</html>
